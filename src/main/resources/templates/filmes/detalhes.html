@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title th:text="${filme.titulo} + ' - Casa Cultural'">Detalhes</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" th:href="@{/css/style.css}"/>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script th:src="@{/js/cinema.js}" defer></script>
+    </head>
+    <body>
+         <header>
+          <h1>&#127916; Casa Cultural</h1>
+          <div style="display: flex; align-items: center; gap: 16px;">
+          <span>Sistema de Filmes e An&#225;lises</span>
+          <button id="btn-tema" class="btn-tema">&#9728;&#65039; Light Mode</button>
+          </div>
+       </header>
+        <div class="container">
+
+            <div class="breadcrumb">
+                <a href="/filmes">&#8592; Voltar para a lista</a>
+                <span th:text="' / ' + ${filme.titulo}"></span>
+            </div>
+
+            <div class="alert-sucesso"
+                 th:if="${mensagemSucesso}"
+                 th:text="${mensagemSucesso}">
+            </div>
+
+            <div class="filme-card">
+                <div class="filme-cabecalho">
+                    <div>
+                        <div class="filme-titulo" th:text="${filme.titulo}"></div>
+                        <div class="filme-badges">
+                            <span class="badge-genero" th:text="${filme.genero}"></span>
+                            <span class="badge-ano" th:text="${filme.anoLancamento}"></span>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 16px;">
+                            <a th:href="@{/filmes/{id}/editar(id=${filme.id})}"
+                               class="btn-primary"
+                               style="font-size: 0.85rem; padding: 8px 16px;">
+                                &#9999;&#65039; Editar
+                            </a>
+                            <button class="btn-deletar-filme"
+                                    th:data-id="${filme.id}"
+                                    th:data-titulo="${filme.titulo}"
+                                    style="background: #c0392b; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: bold;">
+                                &#128465;&#65039; Excluir
+                            </button>
+                        </div>
+                    </div>
+                    <div class="filme-media" th:if="${!#lists.isEmpty(filme.analises)}">
+                        &#127775; <span th:text="${#numbers.formatDecimal(filme.mediaNotas, 1, 1)}"></span>
+                        <small><span th:text="${#lists.size(filme.analises)}"></span> an&#225;lise(s)</small>
+                    </div>
+                </div>
+                <div class="secao-label">Sinopse</div>
+                <div class="filme-sinopse" th:text="${filme.sinopse}"></div>
+            </div>
+
+            <div class="secao-titulo">
+                &#128489; An&#225;lises
+                <span th:text="'(' + ${#lists.size(filme.analises)} + ')'"
+                      style="font-size:0.9rem; color:#666; font-weight:normal;"></span>
+            </div>
+
+            <div class="sem-analises" th:if="${#lists.isEmpty(filme.analises)}">
+                <p>Nenhuma an&#225;lise ainda. Seja o primeiro a avaliar este filme!</p>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(filme.analises)}">
+                <div class="analise-card" th:each="a, stat : ${filme.analises}">
+                    <div class="analise-cabecalho">
+                        <span class="analise-numero">An&#225;lise #<span th:text="${stat.count}"></span></span>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="nota-numero" th:text="${a.nota}"></span>
+                            <span class="nota-max">/ 10</span>
+                            <button class="btn-deletar-analise"
+                                    th:data-id="${a.id}"
+                                    style="background: #c0392b; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 0.8rem;">
+                                &#128465;&#65039;
+                            </button>
+                        </div>
+                    </div>
+                    <div class="barra-nota">
+                        <div class="barra-nota-preenchida"
+                             th:style="'width:' + (${a.nota} * 10) + '%'"></div>
+                    </div>
+                    <div class="analise-texto" th:text="${a.analise}"></div>
+                </div>
+            </div>
+
+            <div class="form-analise-card">
+                <div class="secao-titulo" style="margin-bottom: 24px;">&#128393; Adicionar sua An&#225;lise</div>
+                <form th:action="@{/filmes/{id}/analise(id=${filme.id})}"
+                      th:object="${novaAnalise}"
+                      method="post">
+
+                    <div class="form-grupo">
+                        <label for="analise">Sua an&#225;lise *</label>
+                        <textarea id="analise"
+                                  th:field="*{analise}"
+                                  th:classappend="${#fields.hasErrors('analise')} ? 'erro'"
+                                  placeholder="Escreva aqui o que achou do filme..."></textarea>
+                        <span class="erro-campo"
+                              th:if="${#fields.hasErrors('analise')}"
+                              th:errors="*{analise}"></span>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="nota">Nota (1 a 10) *</label>
+                        <input type="number"
+                               id="nota"
+                               th:field="*{nota}"
+                               th:classappend="${#fields.hasErrors('nota')} ? 'erro'"
+                               min="1" max="10"
+                               placeholder="Ex: 8"/>
+                        <div class="nota-hint">De 1 (p&#233;ssimo) a 10 (obra-prima)</div>
+                        <span class="erro-campo"
+                              th:if="${#fields.hasErrors('nota')}"
+                              th:errors="*{nota}"></span>
+                    </div>
+
+                    <button type="submit" class="btn-primary">&#127775; Publicar An&#225;lise</button>
+
+                </form>
+            </div>
+
+        </div>
+        <footer>Casa Cultural &copy; 2024 &#8212; Sistema de Filmes e An&#225;lises</footer>
+    </body>
+</html>
