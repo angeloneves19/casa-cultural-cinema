@@ -1,63 +1,79 @@
 # 🎬 Casa Cultural — Sistema de Filmes e Análises
 
-Sistema web desenvolvido em **Java 17 + Spring Boot + Spring MVC** para a Casa Cultural,
-permitindo o cadastro de filmes e o registro de análises/avaliações.
+<div align="center">
+
+![Java](https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=java)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.14-brightgreen?style=for-the-badge&logo=springboot)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-blue?style=for-the-badge&logo=mysql)
+![Maven](https://img.shields.io/badge/Maven-3.x-red?style=for-the-badge&logo=apachemaven)
+![Thymeleaf](https://img.shields.io/badge/Thymeleaf-3.x-green?style=for-the-badge&logo=thymeleaf)
+![jQuery](https://img.shields.io/badge/jQuery-3.7.1-blue?style=for-the-badge&logo=jquery)
+
+**Sistema web completo para cadastro e avaliação de filmes, desenvolvido com Spring MVC, API REST e integração com banco de dados MySQL.**
+
+</div>
 
 ---
 
 ## 📋 Sobre o Projeto
 
-A Casa Cultural deseja um espaço onde as pessoas possam registrar os filmes que assistiram
-e avaliar cada um deles. Este sistema foi desenvolvido como parte de um projeto acadêmico
-dividido em 4 atividades progressivas.
+A **Casa Cultural** é uma plataforma web que permite aos usuários registrar filmes assistidos e compartilhar suas análises e avaliações. O projeto foi desenvolvido seguindo a arquitetura **MVC em duas camadas**, com foco em boas práticas de desenvolvimento web em Java.
 
-### Funcionalidades da Atividade 1:
-- ✅ Listar todos os filmes cadastrados
-- ✅ Cadastrar novos filmes (título, sinopse, gênero, ano)
-- ✅ Ver detalhes de um filme
-- ✅ Adicionar análises com nota (1 a 10)
-- ✅ Cálculo automático da média das notas
-- ✅ Armazenamento em memória (sem banco de dados)
+### ✨ Funcionalidades
+
+- 🎬 **Cadastrar filmes** com título, sinopse, gênero e ano de lançamento
+- 📋 **Listar filmes** em cards responsivos com média de notas
+- 🔍 **Ver detalhes** completos de cada filme
+- ⭐ **Adicionar análises** com texto e nota de 1 a 10
+- ✏️ **Editar** filmes cadastrados
+- 🗑️ **Excluir** filmes e análises
+- 🌙 **Dark/Light Mode** com persistência via cookies
+- 📱 **Design responsivo** para mobile, tablet e desktop
+- 🔌 **API REST completa** para integração com outros sistemas
 
 ---
 
 ## 🏗️ Arquitetura
 
-O projeto segue a arquitetura **MVC em duas camadas**:
-
 ```
-┌─────────────────────────────────────────────┐
-│                   VIEW                       │
-│         Thymeleaf (HTML + CSS)               │
-│   lista.html / cadastro.html / detalhes.html │
-└──────────────────┬──────────────────────────┘
+┌─────────────────────────────────────────────────┐
+│                    VIEW                          │
+│          Thymeleaf + HTML5 + CSS3                │
+│      lista / cadastro / detalhes / editar        │
+└──────────────────┬──────────────────────────────┘
                    │ HTTP Request/Response
-┌──────────────────▼──────────────────────────┐
-│                CONTROLLER                    │
-│   FilmeController / HomeController           │
-└──────────────────┬──────────────────────────┘
+┌──────────────────▼──────────────────────────────┐
+│                CONTROLLER                        │
+│      FilmeController (MVC)                       │
+│      FilmeRestController (API REST)              │
+│      HomeController                              │
+└──────────────────┬──────────────────────────────┘
                    │
-┌──────────────────▼──────────────────────────┐
-│            MODEL + REPOSITORY                │
-│   Filme.java / Analise.java                  │
-│   FilmeRepository / AnaliseRepository        │
-│         (Armazenamento em memória)           │
-└─────────────────────────────────────────────┘
+┌──────────────────▼──────────────────────────────┐
+│            MODEL + REPOSITORY                    │
+│      Filme.java / Analise.java                   │
+│      FilmeRepository / AnaliseRepository         │
+│         Spring Data JPA + MySQL                  │
+└─────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
 | Tecnologia | Versão | Uso |
 |---|---|---|
 | Java | 17 | Linguagem principal |
 | Spring Boot | 3.5.14 | Framework principal |
-| Spring MVC | 6.x | Arquitetura web |
-| Thymeleaf | 3.x | Template engine (views) |
+| Spring MVC | 6.x | Arquitetura web MVC |
+| Spring Data JPA | 3.x | Persistência de dados |
+| Thymeleaf | 3.x | Template engine |
+| MySQL | 8.0 | Banco de dados |
+| Hibernate | 6.x | ORM |
+| jQuery | 3.7.1 | Integração front-end/back-end |
 | Maven | 3.x | Gerenciador de dependências |
 | HTML5 + CSS3 | — | Interface do usuário |
-| Google Fonts | — | Tipografia (Montserrat + Inter) |
+| Google Fonts | — | Montserrat + Inter |
 
 ---
 
@@ -68,29 +84,68 @@ cinema/
 ├── src/
 │   ├── main/
 │   │   ├── java/com/casacultural/cinema/
-│   │   │   ├── CinemaApplication.java       # Classe principal
+│   │   │   ├── CinemaApplication.java
+│   │   │   ├── ServeletInitializer.java
 │   │   │   ├── controller/
-│   │   │   │   ├── FilmeController.java     # Rotas dos filmes
-│   │   │   │   └── HomeController.java      # Rota raiz
+│   │   │   │   ├── FilmeController.java      # Rotas MVC
+│   │   │   │   ├── FilmeRestController.java  # API REST
+│   │   │   │   └── HomeController.java
 │   │   │   ├── model/
-│   │   │   │   ├── Filme.java               # Entidade Filme
-│   │   │   │   └── Analise.java             # Entidade Análise
+│   │   │   │   ├── Filme.java
+│   │   │   │   └── Analise.java
 │   │   │   └── repository/
-│   │   │       ├── FilmeRepository.java     # CRUD em memória
-│   │   │       └── AnaliseRepository.java   # CRUD em memória
+│   │   │       ├── FilmeRepository.java
+│   │   │       └── AnaliseRepository.java
 │   │   └── resources/
 │   │       ├── static/
 │   │       │   ├── css/
-│   │       │   │   └── style.css            # Estilos globais
-│   │       │   └── img/
-│   │       │       └── logo.png             # Logo da Casa Cultural
+│   │       │   │   └── style.css
+│   │       │   └── js/
+│   │       │       └── cinema.js
 │   │       ├── templates/
 │   │       │   └── filmes/
-│   │       │       ├── lista.html           # Listagem de filmes
-│   │       │       ├── cadastro.html        # Formulário de cadastro
-│   │       │       └── detalhes.html        # Detalhes + análises
-│   │       └── application.properties      # Configurações
-└── pom.xml                                  # Dependências Maven
+│   │       │       ├── lista.html
+│   │       │       ├── cadastro.html
+│   │       │       ├── detalhes.html
+│   │       │       └── editar.html
+│   │       └── application.properties
+└── pom.xml
+```
+
+---
+
+## 🔌 API REST
+
+Base URL: `http://localhost:8080/api`
+
+### Filmes
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| `GET` | `/filmes` | Lista todos os filmes |
+| `GET` | `/filmes/{id}` | Busca filme por ID |
+| `POST` | `/filmes` | Cadastra novo filme |
+| `PUT` | `/filmes/{id}` | Atualiza filme |
+| `DELETE` | `/filmes/{id}` | Remove filme |
+
+### Análises
+
+| Método | Endpoint | Descrição |
+|---|---|---|
+| `GET` | `/filmes/{id}/analises` | Lista análises do filme |
+| `POST` | `/filmes/{id}/analises` | Adiciona análise |
+| `PUT` | `/analises/{id}` | Atualiza análise |
+| `DELETE` | `/analises/{id}` | Remove análise |
+
+### Exemplo de Request (POST /api/filmes)
+
+```json
+{
+    "titulo": "A Origem",
+    "sinopse": "Um ladrão especialista em roubar segredos do subconsciente recebe a missão de plantar uma ideia na mente de um executivo.",
+    "genero": "Ficção Científica",
+    "anoLancamento": 2010
+}
 ```
 
 ---
@@ -98,30 +153,37 @@ cinema/
 ## 🚀 Como Rodar o Projeto
 
 ### Pré-requisitos
-- Java 17 ou superior instalado
-- NetBeans 13 ou superior
-- Maven (já incluso no NetBeans)
+
+- ☕ Java 17+
+- 🗄️ MySQL 8.0+
+- 🔧 NetBeans 13+ ou IntelliJ IDEA
+- 📦 Maven 3.x
 
 ### Passo a Passo
 
-**1. Clone ou descompacte o projeto**
+**1. Clone o repositório**
 ```bash
-# Descompacte o arquivo cinema.zip em uma pasta de sua preferência
+git clone https://github.com/seu-usuario/casa-cultural.git
+cd casa-cultural
 ```
 
-**2. Abra no NetBeans**
-```
-File → Open Project → selecione a pasta "cinema" → Open Project
+**2. Configure o banco de dados**
+```sql
+CREATE DATABASE casacultural
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
 ```
 
-**3. Aguarde o Maven baixar as dependências**
-```
-O NetBeans fará isso automaticamente na primeira abertura
+**3. Configure o `application.properties`**
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/casacultural
+spring.datasource.username=root
+spring.datasource.password=sua_senha
 ```
 
 **4. Rode o projeto**
-```
-Clique com botão direito no projeto → Run Maven → Goals: spring-boot:run
+```bash
+mvn spring-boot:run
 ```
 
 **5. Acesse no navegador**
@@ -131,25 +193,68 @@ http://localhost:8080
 
 ---
 
-## 🗺️ Rotas da Aplicação
+## 🗺️ Rotas da Aplicação Web
 
 | Método | Rota | Descrição |
 |---|---|---|
-| GET | `/` | Redireciona para `/filmes` |
-| GET | `/filmes` | Lista todos os filmes |
-| GET | `/filmes/novo` | Formulário de cadastro |
-| POST | `/filmes/salvar` | Salva novo filme |
-| GET | `/filmes/{id}` | Detalhes do filme |
-| POST | `/filmes/{id}/analise` | Adiciona análise |
+| `GET` | `/` | Redireciona para `/filmes` |
+| `GET` | `/filmes` | Lista todos os filmes |
+| `GET` | `/filmes/novo` | Formulário de cadastro |
+| `POST` | `/filmes/salvar` | Salva novo filme |
+| `GET` | `/filmes/{id}` | Detalhes do filme |
+| `POST` | `/filmes/{id}/analise` | Adiciona análise |
+| `GET` | `/filmes/{id}/editar` | Formulário de edição |
+| `POST` | `/filmes/{id}/editar` | Salva edição |
+
+---
+
+## 🌙 Dark / Light Mode
+
+O sistema possui alternância de tema implementada com **cookies JavaScript**, garantindo que a preferência do usuário seja salva e aplicada em todas as páginas automaticamente.
+
+```javascript
+// Salva preferência em cookie por 30 dias
+setCookie('tema', 'light', 30);
+```
+
+---
+
+## 📦 Deploy
+
+Para gerar o arquivo WAR para deploy em servidor:
+
+```bash
+mvn clean package
+```
+
+O arquivo será gerado em:
+```
+target/cinema-0.0.1-SNAPSHOT.war
+```
 
 ---
 
 ## 👨‍💻 Autor
 
-Desenvolvido como atividade acadêmica do curso do senac de **Programação de Aplicativos para Web em Java**.
+<div align="center">
+
+**Ângelo Neves**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ângelo%20Neves-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/angelo-neves/)
+[![GitHub](https://img.shields.io/badge/GitHub-seu--usuario-black?style=for-the-badge&logo=github)](https://github.com/angeloneves19)
+
+</div>
 
 ---
 
 ## 📄 Licença
 
-Projeto acadêmico — uso educacional Senac.
+Este projeto está sob a licença MIT.
+
+---
+
+<div align="center">
+
+Desenvolvido com ☕ Java + 🍃 Spring Boot
+
+</div>
